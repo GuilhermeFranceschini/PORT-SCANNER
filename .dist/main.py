@@ -3,6 +3,22 @@ import threading as t
 from queue import Queue
 
 fila = Queue()
+servicos ={
+        21: "FTP",
+        22: "SSH",
+        23: "TELNET",
+        25: "SMTP",
+        53: "DNS",
+        80: "HTTP",
+        110: "POP3",
+        143: "IMAP",
+        443: "HTTPS",
+        445: "SMB",
+        3306: "MYSQL",
+        5432: "POSTGRESQL",
+        6379: "REDIS",
+        8080: "HTTP-ALT"
+        }
 
 def testar_porta(fila):
     while True:
@@ -11,10 +27,12 @@ def testar_porta(fila):
         ss.settimeout(1)
         if tarefa is None:
             break
+        ip, port = tarefa 
         try:
             resultado = ss.connect_ex((ip, port))
+            servico = servicos.get(port, "Desconhecido")
             if resultado == 0:
-                print (f"IP {ip} - PORT {port} ABERTA")
+                print (f"IP {ip} - PORT {port} ABERTA ({servico})")
 
                 try:
                     banner = ss.recv(1024) 
@@ -22,6 +40,8 @@ def testar_porta(fila):
                         print(f"└─> {banner.decode(errors='ignore').strip()})")
                 except:
                     pass
+            else:
+                print (f"IP {ip} - PORT {port} FECHADA ({servico})")
         except:
             pass
         finally:
