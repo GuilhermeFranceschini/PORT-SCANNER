@@ -94,9 +94,13 @@ def escanear_porta():
     if args.sS:
         print("\nSYN SCAN ainda nao foi implementado nesse script, use -sT por enquanto")
         return
-    porta_inicio, porta_fim = args.ports.split("-")
-    porta_inicio = int(porta_inicio)
-    porta_fim = int(porta_fim)
+    if "-" in args.ports:
+        porta_inicio, porta_fim = args.ports.split("-")
+        porta_inicio = int(porta_inicio)
+        porta_fim = int(porta_fim)
+    else:
+        porta_inicio = int(args.ports)
+        porta_fim = int(args.ports)
     for port in range(porta_inicio, porta_fim +1):
         fila.put((ip, port))
     for worker in range(thread_amount):
